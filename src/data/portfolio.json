@@ -1,0 +1,15 @@
+{
+    "personal": {
+        "name": "Your Name",
+        "title": "Full Stack Developer & Creative Technologist",
+        "bio": "I create immersive digital experiences using cutting-edge web technologies. Passionate about combining design and code to build stunning, performant applications.",
+        "photo": "/uploads/profile.jpg",
+        "email": "hello@example.com",
+        "phone": "+1 234 567 8900",
+        "social": {
+            "linkedin": "https://linkedin.com/in/yourprofile",
+            "github": "https://github.com/yourprofile",
+            "twitter": "https://twitter.com/yourprofile"
+        }
+    }
+}

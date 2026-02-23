@@ -1,0 +1,351 @@
+/* =============================================
+   CardNav — Portfolio Dark Theme
+   Colours pulled from index.css design tokens
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* ── Container ─────────────────────────────── */
+.card-nav-container {
+    position: fixed;
+    top: 1.5em;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 820px;
+    z-index: 999;
+    box-sizing: border-box;
+}
+
+/* ── Nav shell ──────────────────────────────── */
+.card-nav {
+    display: block;
+    height: 64px;
+    padding: 0;
+    background: rgba(10, 10, 20, 0.65);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+    border-radius: 1rem;
+    box-shadow:
+        0 4px 32px rgba(0, 0, 0, 0.45),
+        0 0 0 0.5px rgba(255, 255, 255, 0.04) inset;
+    position: relative;
+    overflow: hidden;
+    will-change: height;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-nav.open {
+    border-color: rgba(139, 92, 246, 0.35);
+    box-shadow:
+        0 8px 48px rgba(99, 102, 241, 0.2),
+        0 0 0 0.5px rgba(255, 255, 255, 0.06) inset;
+}
+
+/* Shimmer strip at top edge */
+.card-nav-shimmer {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(139, 92, 246, 0.6) 30%,
+            rgba(99, 102, 241, 0.6) 70%,
+            transparent);
+    border-radius: 0 0 4px 4px;
+    z-index: 3;
+}
+
+/* ── Top bar ────────────────────────────────── */
+.card-nav-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem 0 1.25rem;
+    z-index: 2;
+}
+
+/* ── Hamburger ──────────────────────────────── */
+.hamburger-menu {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    gap: 6px;
+    padding: 0 0.5rem;
+    border-radius: 0.5rem;
+    transition: background 0.2s ease;
+}
+
+.hamburger-menu:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hamburger-menu:hover .hamburger-line {
+    opacity: 0.85;
+}
+
+.hamburger-line {
+    width: 28px;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(260, 100%, 75%), hsl(200, 100%, 70%));
+    border-radius: 2px;
+    transition:
+        transform 0.28s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+        opacity 0.2s ease,
+        width 0.25s ease;
+    transform-origin: 50% 50%;
+}
+
+.hamburger-menu.open .hamburger-line:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.hamburger-menu.open .hamburger-line:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ── Wordmark logo ──────────────────────────── */
+.logo-container {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.logo-wordmark {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg,
+            hsl(260, 100%, 80%) 0%,
+            hsl(200, 100%, 70%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+    user-select: none;
+}
+
+/* ── CTA button ─────────────────────────────── */
+.card-nav-cta-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: linear-gradient(135deg, hsl(260, 100%, 60%), hsl(220, 100%, 58%));
+    color: #fff;
+    border: none;
+    border-radius: calc(1rem - 0.4rem);
+    padding: 0 1.2rem;
+    height: calc(64px - 18px);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+        opacity 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+    box-shadow: 0 2px 16px rgba(99, 102, 241, 0.35);
+    white-space: nowrap;
+}
+
+.card-nav-cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.card-nav-cta-button:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 24px rgba(99, 102, 241, 0.5);
+    color: #fff;
+}
+
+.card-nav-cta-button:hover::before {
+    opacity: 1;
+}
+
+.card-nav-cta-button:active {
+    transform: translateY(0);
+}
+
+/* ── Cards content area ──────────────────────── */
+.card-nav-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    bottom: 0;
+    padding: 0 0.5rem 0.5rem;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-nav.open .card-nav-content {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ── Individual nav cards ─────────────────────── */
+.nav-card {
+    height: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: calc(1rem - 0.25rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    gap: 8px;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    transition: border-color 0.25s ease, background 0.25s ease;
+    cursor: default;
+}
+
+/* Accent glow per card via CSS custom prop */
+.nav-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    width: 80px;
+    height: 80px;
+    background: var(--card-accent, rgba(139, 92, 246, 0.5));
+    border-radius: 50%;
+    filter: blur(32px);
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.nav-card:hover {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-card-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.3px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-card-links {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-card-link {
+    all: unset;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    padding: 2px 0;
+}
+
+.nav-card-link:hover {
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.95);
+    transform: translateX(3px);
+}
+
+.nav-card-link-icon {
+    font-size: 13px;
+    opacity: 0.7;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.nav-card-link:hover .nav-card-link-icon {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+
+/* ── Mobile ──────────────────────────────────── */
+@media (max-width: 768px) {
+    .card-nav-container {
+        width: 92%;
+        top: 1em;
+    }
+
+    .card-nav-top {
+        padding: 0 0.75rem;
+    }
+
+    .hamburger-menu {
+        order: 2;
+    }
+
+    .logo-container {
+        position: static;
+        transform: none;
+        order: 1;
+        pointer-events: auto;
+    }
+
+    .card-nav-cta-button {
+        display: none;
+    }
+
+    .card-nav-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 0 0.5rem 0.5rem;
+        bottom: 0;
+        justify-content: flex-start;
+    }
+
+    .nav-card {
+        height: auto;
+        min-height: 64px;
+        flex: 0 0 auto;
+    }
+
+    .nav-card-label {
+        font-size: 17px;
+    }
+
+    .nav-card-link {
+        font-size: 13.5px;
+    }
+}

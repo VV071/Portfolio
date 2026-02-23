@@ -1,0 +1,26 @@
+[
+    {
+        "id": "1",
+        "title": "Best Project Award",
+        "description": "Won first place in national hackathon for innovative AI solution",
+        "date": "2025-12",
+        "icon": "trophy",
+        "category": "Award"
+    },
+    {
+        "id": "2",
+        "title": "React Advanced Certification",
+        "description": "Completed advanced React patterns and performance optimization course",
+        "date": "2025-09",
+        "icon": "award",
+        "category": "Certification"
+    },
+    {
+        "id": "3",
+        "title": "Published Research Paper",
+        "description": "Published paper on web performance optimization in IEEE conference",
+        "date": "2025-06",
+        "icon": "book-open",
+        "category": "Publication"
+    }
+]

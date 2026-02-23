@@ -1,0 +1,61 @@
+.video-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.video-modal-content {
+    width: 100%;
+    max-width: 1000px;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.video-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.video-modal-close:hover {
+    opacity: 1;
+}
+
+.video-modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.video-modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+}
+
+.video-modal-body {
+    aspect-ratio: 16 / 9;
+    background: black;
+}
+
+.modal-video-player {
+    width: 100%;
+    height: 100%;
+}

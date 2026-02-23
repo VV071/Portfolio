@@ -1,0 +1,49 @@
+[
+    {
+        "id": "1",
+        "name": "AI-Powered Analytics Dashboard",
+        "description": "Real-time analytics platform with machine learning predictions and interactive visualizations",
+        "techStack": [
+            "React",
+            "Three.js",
+            "Node.js",
+            "TensorFlow",
+            "MongoDB"
+        ],
+        "liveUrl": "https://example.com/project1",
+        "githubUrl": "https://github.com/example/project1",
+        "thumbnail": "/uploads/project1.jpg",
+        "category": "Web App"
+    },
+    {
+        "id": "2",
+        "name": "3D Product Configurator",
+        "description": "Interactive 3D product customization tool with real-time rendering",
+        "techStack": [
+            "React Three Fiber",
+            "WebGL",
+            "GSAP",
+            "Tailwind"
+        ],
+        "liveUrl": "https://example.com/project2",
+        "githubUrl": "https://github.com/example/project2",
+        "thumbnail": "/uploads/project2.jpg",
+        "category": "3D Web"
+    },
+    {
+        "id": "3",
+        "name": "Social Media Platform",
+        "description": "Full-stack social platform with real-time messaging and content sharing",
+        "techStack": [
+            "Next.js",
+            "TypeScript",
+            "PostgreSQL",
+            "Redis",
+            "Socket.io"
+        ],
+        "liveUrl": "https://example.com/project3",
+        "githubUrl": "https://github.com/example/project3",
+        "thumbnail": "/uploads/project3.jpg",
+        "category": "Full Stack"
+    }
+]

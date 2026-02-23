@@ -1,0 +1,173 @@
+/* ─── Video Intro ──────────────────────────────────────────────── */
+.video-intro-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #000;
+    overflow: hidden;
+}
+
+/* The raw video – fills whole screen, cropped to cover */
+.intro-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Cinematic letter-box bars */
+.letterbox-top,
+.letterbox-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12vh;
+    background: #000;
+    z-index: 10;
+    transform: scaleY(1);
+    transform-origin: top;
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.letterbox-top {
+    top: 0;
+    transform-origin: top;
+}
+
+.letterbox-bottom {
+    bottom: 0;
+    transform-origin: bottom;
+}
+
+.video-intro-wrapper.bars-open .letterbox-top,
+.video-intro-wrapper.bars-open .letterbox-bottom {
+    transform: scaleY(0);
+}
+
+/* Full-screen dark overlay that sits on top of video */
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.35);
+    /* subtle vignette */
+    box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+}
+
+/* ─── Text layer ──────────────────────────────────────── */
+.intro-text-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 0.6rem;
+}
+
+.intro-tagline {
+    font-family: 'Raleway', 'Inter', sans-serif;
+    font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+    font-weight: 400;
+    letter-spacing: 0.55em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.intro-name {
+    font-family: 'Raleway', 'Inter', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 5.5rem);
+    font-weight: 200;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 1s ease 0.15s, transform 1s ease 0.15s;
+    white-space: nowrap;
+}
+
+.intro-divider {
+    width: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+    transition: width 1s ease 0.3s;
+    margin: 0.2rem 0;
+}
+
+.intro-role {
+    font-family: 'Raleway', 'Inter', sans-serif;
+    font-size: clamp(0.6rem, 1vw, 0.8rem);
+    font-weight: 400;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease 0.45s, transform 0.8s ease 0.45s;
+}
+
+/* trigger once "text-visible" class is added */
+.video-intro-wrapper.text-visible .intro-tagline,
+.video-intro-wrapper.text-visible .intro-name,
+.video-intro-wrapper.text-visible .intro-role {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.video-intro-wrapper.text-visible .intro-divider {
+    width: 200px;
+}
+
+/* ─── Fade-out overlay ────────────────────────────────── */
+.intro-fadeout {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.video-intro-wrapper.fading-out .intro-fadeout {
+    opacity: 1;
+}
+
+/* ─── Skip button ─────────────────────────────────────── */
+.intro-skip {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 30;
+    padding: 0.45rem 1.1rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.4rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.5s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.intro-skip.visible {
+    opacity: 1;
+}
+
+.intro-skip:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}

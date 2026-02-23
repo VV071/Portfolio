@@ -1,0 +1,18 @@
+[
+    {
+        "id": "1",
+        "title": "Project Demo - Dashboard",
+        "description": "Walkthrough of the analytics dashboard features",
+        "videoUrl": "/uploads/demo1.mp4",
+        "thumbnail": "/uploads/demo1-thumb.jpg",
+        "order": 1
+    },
+    {
+        "id": "2",
+        "title": "3D Configurator in Action",
+        "description": "Showcase of the 3D product customization interface",
+        "videoUrl": "/uploads/demo2.mp4",
+        "thumbnail": "/uploads/demo2-thumb.jpg",
+        "order": 2
+    }
+]
