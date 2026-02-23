@@ -22,7 +22,7 @@ A stunning personal portfolio website featuring:
 
 3. **Access the portfolio**
    - Portfolio: `http://localhost:5173`
-   - Admin Panel: `http://localhost:5173/admin` (Password: `checkoU1234`)
+   - Admin Panel: `http://localhost:5173/admin` (Password: [Found in your `.env` file])
 
 ## Features
 
@@ -43,7 +43,7 @@ Videos play automatically as you scroll through your work showcase
 
 ### Option 1: Use the Admin Panel (Recommended)
 1. Go to `http://localhost:5173/admin`
-2. Login with password: `checkoU1234`
+2. Login with the password defined in your `.env` file
 3. Edit your information in each tab
 4. Save and export your data
 
